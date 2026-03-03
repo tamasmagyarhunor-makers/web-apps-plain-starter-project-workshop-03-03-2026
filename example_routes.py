@@ -13,9 +13,13 @@ def apply_example_routes(app):
     def get_books():
         connection = get_flask_database_connection(app)
         repository = BookRepository(connection)
+        
         return "\n".join([
             str(book) for book in repository.all()
         ])
+
+        # Weather(1, Amazing, Hunor)
+        # weather_data = ['London': {weather_data_here}, 'Edinburgh': {weather_data_here}]
 
 
     # GET /books/<id>
@@ -38,7 +42,7 @@ def apply_example_routes(app):
         connection = get_flask_database_connection(app)
         repository = BookRepository(connection)
         book = Book(None, request.form['title'], request.form['author_name'])
-        book = repository.create(book)
+        book = repository.create(book) #?? 
         return "Book added successfully"
 
 
